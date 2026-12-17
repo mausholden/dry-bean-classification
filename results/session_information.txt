@@ -1,0 +1,35 @@
+R version 4.4.3 (2025-02-28 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+
+
+locale:
+[1] LC_COLLATE=English_United Kingdom.utf8 
+[2] LC_CTYPE=English_United Kingdom.utf8   
+[3] LC_MONETARY=English_United Kingdom.utf8
+[4] LC_NUMERIC=C                           
+[5] LC_TIME=English_United Kingdom.utf8    
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods  
+[7] base     
+
+other attached packages:
+[1] readxl_1.4.5 keras3_1.5.1
+
+loaded via a namespace (and not attached):
+ [1] vctrs_0.6.5       cli_3.6.4         rlang_1.1.5      
+ [4] zeallot_0.2.0     png_0.1-9         generics_0.1.3   
+ [7] jsonlite_1.9.1    glue_1.8.0        dotty_0.1.0      
+[10] grid_4.4.3        cellranger_1.1.0  tfruns_1.5.4     
+[13] tibble_3.2.1      fastmap_1.2.0     base64enc_0.1-3  
+[16] lifecycle_1.0.4   whisker_0.4.1     compiler_4.4.3   
+[19] codetools_0.2-20  Rcpp_1.0.14       pkgconfig_2.0.3  
+[22] rstudioapi_0.17.1 lattice_0.22-6    reticulate_1.46.0
+[25] pillar_1.10.1     tensorflow_2.20.0 magrittr_2.0.3   
+[28] Matrix_1.7-2      withr_3.0.2       tools_4.4.3      

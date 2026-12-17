@@ -308,17 +308,13 @@ plot_learning_curves <- function(history, architecture) {
   
   lines(epochs,
         history$metrics$val_accuracy,
-        col = "limegreen",
+        col = "gold",
         lwd = 2)
   
-  abline(v = best_epoch, lty = 2, col = "gold", lwd = 2)
-  
-  legend("bottomright",
-         legend = c("Training", "Validation", "Best Epoch"),
-         col = c("deeppink", "limegreen", "gold"),
-         lty = c(1, 1, 2),
-         lwd = 2,
-         bty = "n")
+  abline(v = best_epoch,
+         lty = 2,
+         col = "limegreen",
+         lwd = 2)
   
   #plot training and validation loss
   plot(epochs,
@@ -334,29 +330,48 @@ plot_learning_curves <- function(history, architecture) {
   
   lines(epochs,
         history$metrics$val_loss,
-        col = "limegreen",
+        col = "gold",
         lwd = 2)
   
-  abline(v = best_epoch, lty = 2, col = "gold", lwd = 2)
-  
-  legend("topright",
-         legend = c("Training", "Validation", "Best Epoch"),
-         col = c("deeppink", "limegreen", "gold"),
-         lty = c(1, 1, 2),
-         lwd = 2,
-         bty = "n")
+  abline(v = best_epoch,
+         lty = 2,
+         col = "limegreen",
+         lwd = 2)
 }
 
 #create pdf for learning curves
 pdf("plots/dnn_learning_curves.pdf",
     width = 11, height = 8)
 
-#create four plots in a 2x2 layout
-par(mfrow = c(2, 2), mar = c(4, 4, 3, 1))
+#create 2x2 plot layout with shared legend
+layout(
+  matrix(c(1, 2,
+           3, 4,
+           5, 5),
+         nrow = 3,
+         byrow = TRUE),
+  heights = c(1, 1, 0.16)
+)
+
+#adjust plotting margins
+par(mar = c(4, 4, 3, 1))
 
 #plot learning curves for both architectures
 plot_learning_curves(history1, "32-16")
 plot_learning_curves(history2, "64-32")
+
+#create shared legend below plots
+par(mar = c(0, 0, 0, 0))
+plot.new()
+
+legend("center",
+       legend = c("Training", "Validation", "Best Epoch"),
+       col = c("deeppink", "gold", "limegreen"),
+       lty = c(1, 1, 2),
+       lwd = 2,
+       horiz = TRUE,
+       cex = 1,
+       bty = "n")
 
 #close pdf graphics device
 dev.off()
